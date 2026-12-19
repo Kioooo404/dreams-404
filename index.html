@@ -20,344 +20,167 @@
             text-size-adjust:100%;
         }
 
-        /* ===== 顶部通用标题 ===== */
-        .header {
-            text-align:center;
-            padding:clamp(18px, 4vw, 28px) 16px 10px;
-        }
+        .header { text-align:center; padding:clamp(18px, 4vw, 28px) 16px 10px; }
         .header .title {
-            font-size:clamp(14px, 4vw, 18px);
-            letter-spacing:clamp(2px, 1vw, 4px);
-            color:#e8e8e8;
-            font-weight:normal;
-            margin-bottom:6px;
+            font-size:clamp(14px, 4vw, 18px); letter-spacing:clamp(2px, 1vw, 4px);
+            color:#e8e8e8; font-weight:normal; margin-bottom:6px;
         }
-        .header .domain {
-            font-size:clamp(9px, 2.6vw, 10px);
-            color:#666;
-            letter-spacing:1px;
-        }
+        .header .domain { font-size:clamp(9px, 2.6vw, 10px); color:#666; letter-spacing:1px; }
 
-        /* ===== 页面容器 ===== */
         .page {
-            display:none;
-            flex-direction:column;
-            align-items:center;
-            width:100%;
-            min-height:calc(100vh - 80px);
-            min-height:calc(100dvh - 80px);
-            padding:0 16px 80px;
-            padding-bottom:calc(80px + env(safe-area-inset-bottom, 0px));
+            display:none; flex-direction:column; align-items:center;
+            width:100%; min-height:calc(100vh - 80px); min-height:calc(100dvh - 80px);
+            padding:0 16px 80px; padding-bottom:calc(80px + env(safe-area-inset-bottom, 0px));
         }
         .page.active { display:flex; }
 
-        /* ===== 许愿页 ===== */
         .question {
-            font-size:clamp(18px, 5.2vw, 22px);
-            letter-spacing:clamp(1px, .5vw, 2px);
-            color:#e8e8e8;
-            text-align:center;
-            font-weight:normal;
+            font-size:clamp(18px, 5.2vw, 22px); letter-spacing:clamp(1px, .5vw, 2px);
+            color:#e8e8e8; text-align:center; font-weight:normal;
             margin:clamp(24px, 6vw, 40px) 0 clamp(20px, 5vw, 28px);
         }
 
         .search-row {
-            width:100%;
-            max-width:760px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            gap:10px;
-            flex-wrap:wrap;
+            width:100%; max-width:760px; display:flex; align-items:center;
+            justify-content:center; gap:10px; flex-wrap:wrap;
         }
 
         .search-box {
-            flex:1 1 320px;
-            display:flex;
-            align-items:center;
-            border:1px solid #666;
-            background:#0a0a0a;
-            padding:0 12px;
-            min-width:0;
-            width:100%;
-            transition:border-color .2s;
+            flex:1 1 320px; display:flex; align-items:center;
+            border:1px solid #666; background:#0a0a0a;
+            padding:0 12px; min-width:0; width:100%; transition:border-color .2s;
         }
         .search-box:focus-within { border-color:#e8e8e8; }
         .search-box.error-flash { animation:flashRedBorder .4s ease; }
-
         @keyframes flashRedBorder {
-            0%   { border-color:#b30000; }
-            50%  { border-color:#b30000; }
+            0% { border-color:#b30000; }
+            50% { border-color:#b30000; }
             100% { border-color:#666; }
         }
 
         .search-icon {
-            color:#666;
-            font-size:16px;
-            margin-right:8px;
-            user-select:none;
-            font-family:Arial, sans-serif;
-            flex-shrink:0;
+            color:#666; font-size:16px; margin-right:8px;
+            user-select:none; font-family:Arial, sans-serif; flex-shrink:0;
         }
 
         .wish-input {
-            flex:1;
-            min-width:0;
-            background:transparent;
-            border:none;
-            outline:none;
-            color:#e8e8e8;
-            caret-color:#e8e8e8;
-            font-size:16px;
-            padding:12px 0;
-            font-family:"Courier New", Courier, monospace;
-            letter-spacing:.5px;
-            -webkit-appearance:none;
-            appearance:none;
+            flex:1; min-width:0; background:transparent; border:none; outline:none;
+            color:#e8e8e8; caret-color:#e8e8e8; font-size:16px; padding:12px 0;
+            font-family:"Courier New", Courier, monospace; letter-spacing:.5px;
+            -webkit-appearance:none; appearance:none;
         }
 
         .wish-btn {
-            background:#0a0a0a;
-            border:1px solid #e8e8e8;
-            color:#e8e8e8;
-            padding:11px 28px;
-            font-size:14px;
-            letter-spacing:2px;
-            cursor:pointer;
-            transition:all .2s;
-            font-family:"Courier New", Courier, monospace;
-            white-space:nowrap;
-            flex-shrink:0;
-            -webkit-tap-highlight-color:transparent;
+            background:#0a0a0a; border:1px solid #e8e8e8; color:#e8e8e8;
+            padding:11px 28px; font-size:14px; letter-spacing:2px; cursor:pointer;
+            transition:all .2s; font-family:"Courier New", Courier, monospace;
+            white-space:nowrap; flex-shrink:0; -webkit-tap-highlight-color:transparent;
         }
-        .wish-btn:hover {
-            background:#e8e8e8;
-            color:#0a0a0a;
-        }
+        .wish-btn:hover { background:#e8e8e8; color:#0a0a0a; }
 
         .validation-msg {
-            font-size:12px;
-            color:#666;
-            letter-spacing:1px;
-            opacity:0;
-            transition:opacity .3s;
-            height:16px;
-            line-height:16px;
-            margin-top:10px;
-            text-align:center;
+            font-size:12px; color:#666; letter-spacing:1px; opacity:0;
+            transition:opacity .3s; height:16px; line-height:16px;
+            margin-top:10px; text-align:center;
         }
         .validation-msg.show { opacity:1; }
 
         .recorded-text {
-            font-size:clamp(16px, 4.6vw, 18px);
-            color:#e8e8e8;
-            letter-spacing:2px;
-            margin-top:36px;
-            opacity:0;
-            transition:opacity 1.2s ease;
-            text-align:center;
+            font-size:clamp(16px, 4.6vw, 18px); color:#e8e8e8; letter-spacing:2px;
+            margin-top:36px; opacity:0; transition:opacity 1.2s ease; text-align:center;
         }
         .recorded-text.visible { opacity:1; }
 
         .others-btn {
-            margin-top:26px;
-            background:transparent;
-            border:1px solid #666;
-            color:#666;
-            padding:10px 28px;
-            font-size:14px;
-            letter-spacing:2px;
-            cursor:pointer;
-            transition:all .3s;
-            font-family:"Courier New", Courier, monospace;
-            opacity:0;
-            pointer-events:none;
-            -webkit-tap-highlight-color:transparent;
+            margin-top:26px; background:transparent; border:1px solid #666;
+            color:#666; padding:10px 28px; font-size:14px; letter-spacing:2px;
+            cursor:pointer; transition:all .3s; font-family:"Courier New", Courier, monospace;
+            opacity:0; pointer-events:none; -webkit-tap-highlight-color:transparent;
         }
-        .others-btn.visible {
-            opacity:1;
-            pointer-events:auto;
-        }
-        .others-btn:hover {
-            border-color:#e8e8e8;
-            color:#e8e8e8;
-        }
+        .others-btn.visible { opacity:1; pointer-events:auto; }
+        .others-btn:hover { border-color:#e8e8e8; color:#e8e8e8; }
 
-        /* ===== 愿望墙页 ===== */
         .wall-header {
-            width:100%;
-            max-width:900px;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            gap:12px;
-            margin:20px 0 18px;
-            padding-bottom:12px;
-            border-bottom:1px solid #222;
+            width:100%; max-width:900px; display:flex; align-items:center;
+            justify-content:space-between; gap:12px; margin:20px 0 18px;
+            padding-bottom:12px; border-bottom:1px solid #222;
         }
-        .wall-header .wall-title {
-            font-size:15px;
-            letter-spacing:3px;
-            color:#e8e8e8;
-        }
+        .wall-header .wall-title { font-size:15px; letter-spacing:3px; color:#e8e8e8; }
         .wall-header .back-btn {
-            background:transparent;
-            border:1px solid #444;
-            color:#888;
-            padding:6px 14px;
-            font-size:12px;
-            letter-spacing:1px;
-            cursor:pointer;
-            font-family:"Courier New", Courier, monospace;
-            transition:all .2s;
-            white-space:nowrap;
-            flex-shrink:0;
-            -webkit-tap-highlight-color:transparent;
+            background:transparent; border:1px solid #444; color:#888;
+            padding:6px 14px; font-size:12px; letter-spacing:1px; cursor:pointer;
+            font-family:"Courier New", Courier, monospace; transition:all .2s;
+            white-space:nowrap; flex-shrink:0; -webkit-tap-highlight-color:transparent;
         }
-        .wall-header .back-btn:hover {
-            border-color:#e8e8e8;
-            color:#e8e8e8;
-        }
+        .wall-header .back-btn:hover { border-color:#e8e8e8; color:#e8e8e8; }
 
         .wall-grid {
-            width:100%;
-            max-width:900px;
-            display:grid;
-            grid-template-columns:repeat(2, minmax(0, 1fr));
-            gap:22px;
+            width:100%; max-width:900px; display:grid;
+            grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px;
         }
 
         .card {
-            background:#ffffff;
-            color:#222;
-            min-height:170px;
-            padding:20px 18px 14px;
-            display:flex;
-            flex-direction:column;
-            justify-content:space-between;
-            border:1px solid #e2e2e2;
+            background:#ffffff; color:#222; min-height:170px;
+            padding:20px 18px 14px; display:flex; flex-direction:column;
+            justify-content:space-between; border:1px solid #e2e2e2;
             transition:transform .2s ease, box-shadow .2s ease;
-            opacity:0;
-            animation:cardIn .5s ease forwards;
-            min-width:0;
+            opacity:0; animation:cardIn .5s ease forwards; min-width:0;
         }
         @keyframes cardIn {
-            0%   { opacity:0; transform:translateY(10px); }
+            0% { opacity:0; transform:translateY(10px); }
             100% { opacity:1; transform:translateY(0); }
         }
-
-        .card:hover {
-            transform:translateY(-2px);
-            box-shadow:0 6px 18px rgba(0,0,0,.25);
-        }
+        .card:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.25); }
 
         .card-text {
             font-family:"KaiTi", "STKaiti", "楷体", "Kaiti SC", cursive;
-            font-size:22px;
-            line-height:1.55;
-            color:#1f1f1f;
-            overflow-wrap:anywhere;
-            word-break:break-word;
-            margin-bottom:14px;
+            font-size:22px; line-height:1.55; color:#1f1f1f;
+            overflow-wrap:anywhere; word-break:break-word; margin-bottom:14px;
         }
 
         .card-footer {
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            gap:10px;
-            flex-wrap:wrap;
+            display:flex; align-items:center; justify-content:space-between;
+            gap:10px; flex-wrap:wrap;
         }
 
         .like-btn {
-            background:transparent;
-            border:1px solid #cccccc;
-            color:#555;
-            padding:5px 12px;
-            font-size:13px;
-            cursor:pointer;
-            font-family:"Courier New", Courier, monospace;
-            transition:all .2s;
-            white-space:nowrap;
-            -webkit-tap-highlight-color:transparent;
+            background:transparent; border:1px solid #cccccc; color:#555;
+            padding:5px 12px; font-size:13px; cursor:pointer;
+            font-family:"Courier New", Courier, monospace; transition:all .2s;
+            white-space:nowrap; -webkit-tap-highlight-color:transparent;
         }
-        .like-btn:hover {
-            border-color:#b30000;
-            color:#b30000;
-        }
-        .like-btn.liked {
-            background:#b30000;
-            border-color:#b30000;
-            color:#fff;
-        }
+        .like-btn:hover { border-color:#b30000; color:#b30000; }
+        .like-btn.liked { background:#b30000; border-color:#b30000; color:#fff; }
 
-        .card-time {
-            font-size:10px;
-            color:#999;
-            letter-spacing:.5px;
-        }
+        .card-time { font-size:10px; color:#999; letter-spacing:.5px; }
 
         .empty-wall {
-            width:100%;
-            max-width:900px;
-            text-align:center;
-            padding:80px 20px;
-            color:#666;
-            font-size:14px;
-            letter-spacing:2px;
-            line-height:2;
+            width:100%; max-width:900px; text-align:center; padding:80px 20px;
+            color:#666; font-size:14px; letter-spacing:2px; line-height:2;
         }
 
-        /* ===== 满屏彩蛋 ===== */
         .red-warning {
-            position:fixed;
-            top:0; left:0;
-            width:100vw;
-            height:100vh;
-            height:100dvh;
-            z-index:9999;
-            pointer-events:none;
-            overflow:hidden;
-            background:rgba(10,10,10,0.92);
-            opacity:1;
-            transition:opacity .8s ease;
+            position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh;
+            z-index:9999; pointer-events:none; overflow:hidden;
+            background:rgba(10,10,10,0.92); opacity:1; transition:opacity .8s ease;
         }
         .red-warning.fade-out { opacity:0; }
-
         .red-warning .warning-cell {
-            position:absolute;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            color:#b30000;
-            font-family:"Courier New", Courier, monospace;
-            font-weight:bold;
-            white-space:nowrap;
-            letter-spacing:2px;
-            user-select:none;
-            transform:rotate(var(--rot, 0deg));
-            opacity:0;
-            animation:warningPop .3s ease forwards;
-            text-align:center;
-            padding:0 2px;
+            position:absolute; display:flex; align-items:center; justify-content:center;
+            color:#b30000; font-family:"Courier New", Courier, monospace;
+            font-weight:bold; white-space:nowrap; letter-spacing:2px;
+            user-select:none; transform:rotate(var(--rot, 0deg));
+            opacity:0; animation:warningPop .3s ease forwards; text-align:center; padding:0 2px;
         }
-
         @keyframes warningPop {
-            0%   { opacity:0; transform:scale(.7) rotate(var(--rot, 0deg)); }
+            0% { opacity:0; transform:scale(.7) rotate(var(--rot, 0deg)); }
             100% { opacity:1; transform:scale(1) rotate(var(--rot, 0deg)); }
         }
 
         .hidden-sig {
-            position:fixed;
-            bottom:calc(14px + env(safe-area-inset-bottom, 0px));
-            right:16px;
-            font-size:9px;
-            color:#666;
-            opacity:.35;
-            letter-spacing:1px;
-            transition:opacity .3s;
-            pointer-events:none;
-            z-index:1500;
+            position:fixed; bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+            right:16px; font-size:9px; color:#666; opacity:.35; letter-spacing:1px;
+            transition:opacity .3s; pointer-events:none; z-index:1500;
         }
         .hidden-sig:hover { opacity:.9; }
 
@@ -372,14 +195,12 @@
             .wall-header .wall-title { font-size:14px; letter-spacing:2px; }
             .wall-header .back-btn { padding:5px 10px; font-size:11px; }
         }
-
         @media (max-width: 520px) {
             .search-row { flex-direction:column; align-items:stretch; gap:10px; }
             .search-box { width:100%; flex:initial; }
             .wish-btn { width:100%; padding:12px 0; }
             .others-btn { width:100%; max-width:280px; }
         }
-
         @media (max-width: 360px) {
             .header .title { font-size:13px; letter-spacing:2px; }
             .question { font-size:17px; }
@@ -388,7 +209,6 @@
             .like-btn { font-size:12px; padding:4px 8px; }
             .card-time { font-size:9px; }
         }
-
         @media (max-height: 480px) and (orientation: landscape) {
             .question { margin:14px 0 14px; }
             .recorded-text { margin-top:20px; }
@@ -431,314 +251,314 @@
 <div class="hidden-sig">许愿人：周知懿</div>
 
 <script>
-    (function () {
-        'use strict';
+(function () {
+    'use strict';
 
-        // ================= 你的 Supabase 配置 =================
-        const SUPABASE_URL = 'https://uefjcjjtthzrtruahimy.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlZmpjamp0dGh6cnRydWFoaW15Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTMzNTEsImV4cCI6MjExMzIyOTM1MX0.9-Yvv7bUF-vYtdJ9UCM0qPPIgbNCMV3mfJ9-J3w64Ag';
+    // ================= 你的 Supabase 配置 =================
+    const SUPABASE_URL = 'https://uefjcjjtthzrtruahimy.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlZmpjamp0dGh6cnRydWFoaW15Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTMzNTEsImV4cCI6MjExMzIyOTM1MX0.9-Yvv7bUF-vYtdJ9UCM0qPPIgbNCMV3mfJ9-J3w64Ag';
 
-        const LIKED_KEY = 'dreams404_liked_ids_v1';
+    const LIKED_KEY = 'dreams404_liked_ids_v1';
 
-        const wishPage = document.getElementById('wishPage');
-        const wallPage = document.getElementById('wallPage');
-        const searchBox = document.getElementById('searchBox');
-        const wishInput = document.getElementById('wishInput');
-        const wishBtn = document.getElementById('wishBtn');
-        const validationMsg = document.getElementById('validationMsg');
-        const recordedText = document.getElementById('recordedText');
-        const othersBtn = document.getElementById('othersBtn');
-        const wallGrid = document.getElementById('wallGrid');
-        const emptyWall = document.getElementById('emptyWall');
-        const backBtn = document.getElementById('backBtn');
+    const wishPage = document.getElementById('wishPage');
+    const wallPage = document.getElementById('wallPage');
+    const searchBox = document.getElementById('searchBox');
+    const wishInput = document.getElementById('wishInput');
+    const wishBtn = document.getElementById('wishBtn');
+    const validationMsg = document.getElementById('validationMsg');
+    const recordedText = document.getElementById('recordedText');
+    const othersBtn = document.getElementById('othersBtn');
+    const wallGrid = document.getElementById('wallGrid');
+    const emptyWall = document.getElementById('emptyWall');
+    const backBtn = document.getElementById('backBtn');
 
-        let submitCount = 0;
+    let submitCount = 0;
 
-        function loadLiked() {
-            try {
-                const raw = localStorage.getItem(LIKED_KEY);
-                if (!raw) return [];
-                const arr = JSON.parse(raw);
-                return Array.isArray(arr) ? arr : [];
-            } catch (e) { return []; }
+    function loadLiked() {
+        try {
+            const raw = localStorage.getItem(LIKED_KEY);
+            if (!raw) return [];
+            const arr = JSON.parse(raw);
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+    }
+    function saveLiked(list) {
+        localStorage.setItem(LIKED_KEY, JSON.stringify(list));
+    }
+
+    function apiHeaders(extra) {
+        return Object.assign({
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+            'Content-Type': 'application/json'
+        }, extra || {});
+    }
+
+    async function fetchWishes() {
+        const url = `${SUPABASE_URL}/rest/v1/wishes?select=*&order=likes.desc,created_at.desc`;
+        const res = await fetch(url, { headers: apiHeaders() });
+        if (!res.ok) throw new Error('fetchWishes failed: ' + res.status);
+        return await res.json();
+    }
+
+    async function insertWish(text) {
+        const url = `${SUPABASE_URL}/rest/v1/wishes`;
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: apiHeaders({ 'Prefer': 'return=representation' }),
+            body: JSON.stringify({ text: text })
+        });
+        if (!res.ok) throw new Error('insertWish failed: ' + res.status);
+        return await res.json();
+    }
+
+    async function incrementLikes(id) {
+        const url = `${SUPABASE_URL}/rest/v1/rpc/increment_likes`;
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: apiHeaders(),
+            body: JSON.stringify({ wish_id: id })
+        });
+        if (!res.ok) throw new Error('incrementLikes failed: ' + res.status);
+    }
+
+    function isValidWish(text) {
+        const t = text.trim();
+        if (t.length < 2) return false;
+        if (/[想希望要愿]/.test(t)) return true;
+        if (t.length >= 4 && /[\u4e00-\u9fff]/.test(t)) return true;
+        return false;
+    }
+
+    function showValidationError() {
+        searchBox.classList.add('error-flash');
+        setTimeout(() => searchBox.classList.remove('error-flash'), 400);
+        validationMsg.classList.add('show');
+        clearTimeout(window._valTimer);
+        window._valTimer = setTimeout(() => {
+            validationMsg.classList.remove('show');
+        }, 2000);
+    }
+
+    function showRedWarning() {
+        const old = document.querySelector('.red-warning');
+        if (old) old.remove();
+
+        const warning = document.createElement('div');
+        warning.className = 'red-warning';
+
+        const text = '别再许愿！！！！！！';
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        const cellBaseW = vw < 480 ? 120 : 150;
+        const cellBaseH = vw < 480 ? 48 : 65;
+
+        const cols = Math.max(2, Math.ceil(vw / cellBaseW));
+        const rows = Math.max(6, Math.ceil(vh / cellBaseH));
+
+        const cellW = 100 / cols;
+        const cellH = 100 / rows;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const cell = document.createElement('div');
+                cell.className = 'warning-cell';
+                cell.textContent = text;
+
+                cell.style.left = (c * cellW) + '%';
+                cell.style.top = (r * cellH) + '%';
+                cell.style.width = cellW + '%';
+                cell.style.height = cellH + '%';
+
+                const maxByWidth = (vw * (cellW / 100)) / 7.5;
+                const maxByHeight = (vh * (cellH / 100)) * 0.55;
+                const baseSize = Math.min(vw, vh) / 22;
+                const fontSize = Math.max(
+                    10,
+                    Math.min(42, maxByWidth, maxByHeight, baseSize * (0.6 + Math.random() * 0.9))
+                );
+                cell.style.fontSize = fontSize.toFixed(1) + 'px';
+
+                const rot = (Math.random() * 16 - 8).toFixed(1);
+                cell.style.setProperty('--rot', rot + 'deg');
+
+                const offsetX = (Math.random() * 10 - 5).toFixed(1);
+                const offsetY = (Math.random() * 10 - 5).toFixed(1);
+                cell.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg)`;
+
+                cell.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
+                cell.style.opacity = (0.85 + Math.random() * 0.15).toFixed(2);
+
+                fragment.appendChild(cell);
+            }
         }
-        function saveLiked(list) {
-            localStorage.setItem(LIKED_KEY, JSON.stringify(list));
+
+        warning.appendChild(fragment);
+        document.body.appendChild(warning);
+
+        setTimeout(() => {
+            warning.classList.add('fade-out');
+            setTimeout(() => warning.remove(), 800);
+        }, 3000);
+    }
+
+    async function renderWall() {
+        wallGrid.innerHTML = '';
+
+        let list = [];
+        try {
+            list = await fetchWishes();
+        } catch (e) {
+            emptyWall.style.display = 'block';
+            emptyWall.innerHTML = '愿望加载失败，请检查网络或配置。';
+            return;
         }
 
-        function apiHeaders(extra) {
-            return Object.assign({
-                'apikey': SUPABASE_ANON_KEY,
-                'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-                'Content-Type': 'application/json'
-            }, extra || {});
+        if (!list || list.length === 0) {
+            emptyWall.style.display = 'block';
+            emptyWall.innerHTML = '还没有人许愿。<br>第一个愿望，会是你许下的吗？';
+            return;
         }
+        emptyWall.style.display = 'none';
 
-        async function fetchWishes() {
-            const url = `${SUPABASE_URL}/rest/v1/wishes?select=*&order=likes.desc,created_at.desc`;
-            const res = await fetch(url, { headers: apiHeaders() });
-            if (!res.ok) throw new Error('fetchWishes failed: ' + res.status);
-            return await res.json();
-        }
+        const likedIds = loadLiked();
+        const fragment = document.createDocumentFragment();
 
-        async function insertWish(text) {
-            const url = `${SUPABASE_URL}/rest/v1/wishes`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: apiHeaders({ 'Prefer': 'return=representation' }),
-                body: JSON.stringify({ text: text })
-            });
-            if (!res.ok) throw new Error('insertWish failed: ' + res.status);
-            return await res.json();
-        }
+        list.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.animationDelay = (index * 0.05) + 's';
 
-        async function incrementLikes(id) {
-            const url = `${SUPABASE_URL}/rest/v1/rpc/increment_likes`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: apiHeaders(),
-                body: JSON.stringify({ wish_id: id })
-            });
-            if (!res.ok) throw new Error('incrementLikes failed: ' + res.status);
-        }
+            const textDiv = document.createElement('div');
+            textDiv.className = 'card-text';
+            textDiv.textContent = item.text;
 
-        function isValidWish(text) {
-            const t = text.trim();
-            if (t.length < 2) return false;
-            if (/[想希望要愿]/.test(t)) return true;
-            if (t.length >= 4 && /[\u4e00-\u9fff]/.test(t)) return true;
-            return false;
-        }
+            const footer = document.createElement('div');
+            footer.className = 'card-footer';
 
-        function showValidationError() {
-            searchBox.classList.add('error-flash');
-            setTimeout(() => searchBox.classList.remove('error-flash'), 400);
-            validationMsg.classList.add('show');
-            clearTimeout(window._valTimer);
-            window._valTimer = setTimeout(() => {
-                validationMsg.classList.remove('show');
-            }, 2000);
-        }
+            const likeBtn = document.createElement('button');
+            likeBtn.className = 'like-btn';
+            const isLiked = likedIds.includes(item.id);
+            if (isLiked) likeBtn.classList.add('liked');
+            likeBtn.textContent = (isLiked ? '♥ ' : '♡ ') + '赞 ' + item.likes;
 
-        function showRedWarning() {
-            const old = document.querySelector('.red-warning');
-            if (old) old.remove();
-
-            const warning = document.createElement('div');
-            warning.className = 'red-warning';
-
-            const text = '别再许愿！！！！！！';
-
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
-
-            const cellBaseW = vw < 480 ? 120 : 150;
-            const cellBaseH = vw < 480 ? 48 : 65;
-
-            const cols = Math.max(2, Math.ceil(vw / cellBaseW));
-            const rows = Math.max(6, Math.ceil(vh / cellBaseH));
-
-            const cellW = 100 / cols;
-            const cellH = 100 / rows;
-
-            const fragment = document.createDocumentFragment();
-
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    const cell = document.createElement('div');
-                    cell.className = 'warning-cell';
-                    cell.textContent = text;
-
-                    cell.style.left = (c * cellW) + '%';
-                    cell.style.top = (r * cellH) + '%';
-                    cell.style.width = cellW + '%';
-                    cell.style.height = cellH + '%';
-
-                    const maxByWidth = (vw * (cellW / 100)) / 7.5;
-                    const maxByHeight = (vh * (cellH / 100)) * 0.55;
-                    const baseSize = Math.min(vw, vh) / 22;
-                    const fontSize = Math.max(
-                        10,
-                        Math.min(42, maxByWidth, maxByHeight, baseSize * (0.6 + Math.random() * 0.9))
-                    );
-                    cell.style.fontSize = fontSize.toFixed(1) + 'px';
-
-                    const rot = (Math.random() * 16 - 8).toFixed(1);
-                    cell.style.setProperty('--rot', rot + 'deg');
-
-                    const offsetX = (Math.random() * 10 - 5).toFixed(1);
-                    const offsetY = (Math.random() * 10 - 5).toFixed(1);
-                    cell.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg)`;
-
-                    cell.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
-                    cell.style.opacity = (0.85 + Math.random() * 0.15).toFixed(2);
-
-                    fragment.appendChild(cell);
+            likeBtn.addEventListener('click', async function () {
+                const currentLiked = loadLiked();
+                if (currentLiked.includes(item.id)) {
+                    return;
                 }
-            }
-
-            warning.appendChild(fragment);
-            document.body.appendChild(warning);
-
-            setTimeout(() => {
-                warning.classList.add('fade-out');
-                setTimeout(() => warning.remove(), 800);
-            }, 3000);
-        }
-
-        async function renderWall() {
-            wallGrid.innerHTML = '';
-
-            let list = [];
-            try {
-                list = await fetchWishes();
-            } catch (e) {
-                emptyWall.style.display = 'block';
-                emptyWall.innerHTML = '愿望加载失败，请检查网络或配置。';
-                return;
-            }
-
-            if (!list || list.length === 0) {
-                emptyWall.style.display = 'block';
-                emptyWall.innerHTML = '还没有人许愿。<br>第一个愿望，会是你许下的吗？';
-                return;
-            }
-            emptyWall.style.display = 'none';
-
-            const likedIds = loadLiked();
-            const fragment = document.createDocumentFragment();
-
-            list.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.style.animationDelay = (index * 0.05) + 's';
-
-                const textDiv = document.createElement('div');
-                textDiv.className = 'card-text';
-                textDiv.textContent = item.text;
-
-                const footer = document.createElement('div');
-                footer.className = 'card-footer';
-
-                const likeBtn = document.createElement('button');
-                likeBtn.className = 'like-btn';
-                const isLiked = likedIds.includes(item.id);
-                if (isLiked) likeBtn.classList.add('liked');
-                likeBtn.textContent = (isLiked ? '♥ ' : '♡ ') + '赞 ' + item.likes;
-
-                likeBtn.addEventListener('click', async function () {
-                    const currentLiked = loadLiked();
-                    if (currentLiked.includes(item.id)) {
-                        return;
-                    }
-                    likeBtn.disabled = true;
-                    try {
-                        await incrementLikes(item.id);
-                        currentLiked.push(item.id);
-                        saveLiked(currentLiked);
-                        await renderWall();
-                    } catch (e) {
-                        likeBtn.disabled = false;
-                        alert('点赞失败，请稍后再试');
-                    }
-                });
-
-                const timeSpan = document.createElement('span');
-                timeSpan.className = 'card-time';
-                const d = new Date(item.created_at);
-                const pad = n => n < 10 ? '0' + n : '' + n;
-                timeSpan.textContent = pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
-                    pad(d.getHours()) + ':' + pad(d.getMinutes());
-
-                footer.appendChild(likeBtn);
-                footer.appendChild(timeSpan);
-
-                card.appendChild(textDiv);
-                card.appendChild(footer);
-                fragment.appendChild(card);
+                likeBtn.disabled = true;
+                try {
+                    await incrementLikes(item.id);
+                    currentLiked.push(item.id);
+                    saveLiked(currentLiked);
+                    await renderWall();
+                } catch (e) {
+                    likeBtn.disabled = false;
+                    alert('点赞失败，请稍后再试');
+                }
             });
 
-            wallGrid.appendChild(fragment);
-        }
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'card-time';
+            const d = new Date(item.created_at);
+            const pad = n => n < 10 ? '0' + n : '' + n;
+            timeSpan.textContent = pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+                pad(d.getHours()) + ':' + pad(d.getMinutes());
 
-        function showWishPage() {
-            wishPage.classList.add('active');
-            wallPage.classList.remove('active');
-            if (location.hash === '#/wishes') {
-                history.replaceState(null, '', ' ');
-            }
-        }
+            footer.appendChild(likeBtn);
+            footer.appendChild(timeSpan);
 
-        function showWallPage() {
+            card.appendChild(textDiv);
+            card.appendChild(footer);
+            fragment.appendChild(card);
+        });
+
+        wallGrid.appendChild(fragment);
+    }
+
+    function showWishPage() {
+        wishPage.classList.add('active');
+        wallPage.classList.remove('active');
+        if (location.hash === '#/wishes') {
+            history.replaceState(null, '', ' ');
+        }
+    }
+
+    function showWallPage() {
+        wishPage.classList.remove('active');
+        wallPage.classList.add('active');
+        renderWall();
+        if (location.hash !== '#/wishes') {
+            location.hash = '#/wishes';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function routeByHash() {
+        if (location.hash === '#/wishes') {
             wishPage.classList.remove('active');
             wallPage.classList.add('active');
             renderWall();
-            if (location.hash !== '#/wishes') {
-                location.hash = '#/wishes';
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            wishPage.classList.add('active');
+            wallPage.classList.remove('active');
+        }
+    }
+
+    window.addEventListener('hashchange', routeByHash);
+
+    async function handleSubmit() {
+        const trimmed = wishInput.value.trim();
+
+        if (!isValidWish(trimmed)) {
+            showValidationError();
+            return;
         }
 
-        function routeByHash() {
-            if (location.hash === '#/wishes') {
-                wishPage.classList.remove('active');
-                wallPage.classList.add('active');
-                renderWall();
-            } else {
-                wishPage.classList.add('active');
-                wallPage.classList.remove('active');
-            }
+        submitCount++;
+        if (submitCount >= 2) {
+            showRedWarning();
         }
 
-        window.addEventListener('hashchange', routeByHash);
-
-        async function handleSubmit() {
-            const trimmed = wishInput.value.trim();
-
-            if (!isValidWish(trimmed)) {
-                showValidationError();
-                return;
-            }
-
-            submitCount++;
-            if (submitCount >= 2) {
-                showRedWarning();
-            }
-
-            wishBtn.disabled = true;
-            try {
-                await insertWish(trimmed);
-            } catch (e) {
-                wishBtn.disabled = false;
-                alert('提交失败，请稍后再试');
-                return;
-            }
+        wishBtn.disabled = true;
+        try {
+            await insertWish(trimmed);
+        } catch (e) {
             wishBtn.disabled = false;
-
-            recordedText.classList.add('visible');
-            othersBtn.classList.add('visible');
-
-            wishInput.value = '';
-            validationMsg.classList.remove('show');
-
-            setTimeout(() => {
-                othersBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 400);
+            alert('提交失败，请稍后再试');
+            return;
         }
+        wishBtn.disabled = false;
 
-        wishBtn.addEventListener('click', handleSubmit);
-        wishInput.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                handleSubmit();
-            }
-        });
+        recordedText.classList.add('visible');
+        othersBtn.classList.add('visible');
 
-        othersBtn.addEventListener('click', showWallPage);
-        backBtn.addEventListener('click', showWishPage);
+        wishInput.value = '';
+        validationMsg.classList.remove('show');
 
-        routeByHash();
-    })();
+        setTimeout(() => {
+            othersBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 400);
+    }
+
+    wishBtn.addEventListener('click', handleSubmit);
+    wishInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSubmit();
+        }
+    });
+
+    othersBtn.addEventListener('click', showWallPage);
+    backBtn.addEventListener('click', showWishPage);
+
+    routeByHash();
+})();
 </script>
 </body>
 </html>
